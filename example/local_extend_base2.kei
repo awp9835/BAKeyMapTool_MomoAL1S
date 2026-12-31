@@ -1,0 +1,12 @@
+﻿
+#MomoAL1S >= 0.4
+#Include导入列表
+
+Include: library/pc_extend_base.kei
+
+#放入该目录下的.kei文件
+#只要使用 Include: local_extend_base2.kei 指令
+#就可以自动导入library/pc_extend_base.kei
+
+#不同文件夹下可创建不同内容的local_extend_base2.kei 
+#只需移动.kei文件的位置即可切换不同预设

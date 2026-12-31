@@ -1,0 +1,8 @@
+﻿#MomoAL1S>=0.4
+Include: local_extend_base.kei
+Set: ZoomSize: 1920, 1080
+D: ClickAtRestore: 815, 642: 19
+Space: ClickAtRestore: 900, 703: 19
+F: ClickAtRestore: 937, 756: 19
+G: ClickAtRestore: 983, 783: 19
+R:ClickAtRestore: 1015, 863: 19

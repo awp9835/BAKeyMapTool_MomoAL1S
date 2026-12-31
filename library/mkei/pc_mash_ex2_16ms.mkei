@@ -1,0 +1,8 @@
+﻿
+#宏内片段，用于PC端连点器释放ex技能2	
+LoopStart
+KeyLeftClick:  2 	//有一定概率点不出
+Sleep: 5
+LeftClick 		//一帧之内补一下
+Sleep: 11
+LoopUntilRelease

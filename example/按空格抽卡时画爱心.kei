@@ -1,0 +1,48 @@
+﻿Set: ZoomSize: 1920, 1080
+Space: Macro
+	MoveTo: 974.7, 742.7
+	Sleep: 19
+	LeftDown
+	Sleep: 50
+	MoveTo: 944, 721.3
+	Sleep: 19
+	MoveTo: 922.7, 720
+	Sleep: 19
+	MoveTo: 904, 713.3
+	Sleep: 19
+	MoveTo: 873.3, 718.7
+	Sleep: 19
+	MoveTo: 850.7, 741.3
+	Sleep: 19
+	MoveTo: 836, 764
+	Sleep: 19
+	MoveTo: 836, 778.7
+	Sleep: 19
+	MoveTo: 833.3, 794.7
+	Sleep: 19
+	MoveTo: 844, 824
+	Sleep: 19
+	MoveTo: 841.3, 821.3
+	Sleep: 19
+	MoveTo: 961.3, 916
+	Sleep: 19
+	MoveTo: 1088, 820
+	Sleep: 19
+	MoveTo: 1098.7, 781.3
+	Sleep: 19
+	MoveTo: 1088, 757.3
+	Sleep: 19
+	MoveTo: 1074.7, 736
+	Sleep: 19
+	MoveTo: 1057.3, 720
+	Sleep: 19
+	MoveTo: 1028, 714.7
+	Sleep: 19
+	MoveTo: 1010.7, 712
+	Sleep: 19
+	MoveTo: 988, 718.7
+	Sleep: 19
+	MoveTo: 964, 738.7
+	Sleep: 19
+	LeftUp
+EndMacro

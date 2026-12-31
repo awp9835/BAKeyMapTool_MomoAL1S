@@ -1,0 +1,9 @@
+﻿
+#MomoAL1S >= 0.4
+#PC端专属增强按键设置，不兼容模拟器
+Include: library/default_zoomsize_mode.kei
+Include: library/pc_mash_qwe.kei
+Include: library/pause_min.kei
+`: KeyPress: Esc
+Include: library/story.kei
+

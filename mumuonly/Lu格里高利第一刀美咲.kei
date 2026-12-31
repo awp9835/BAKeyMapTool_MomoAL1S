@@ -1,0 +1,22 @@
+﻿
+Include: local_extend_base.kei  //加载导入列表2
+#注意，PC端长按任何按键0.5秒将强制取消ex选牌，所以只能立即释放，不能松开释放
+
+//以下点位移植字模拟器点位，移植方法：
+//1. 打开键位设置，并截图
+//2. 打开momoal1s_web_editor.html，导入截图（必要时裁剪）
+//3. 使用Web编辑器逐个获取坐标，反复：“新建映射”、“点击归位”/“按钮同步"
+//4. 将生成的内容复制到.kei文件
+
+#所有点位都是立即释放，并将鼠标归位
+
+Space: ClickAtRestore: 866.8, 746.8: 19
+4: ClickAtRestore: 882.508, 515.018: 19
+5: ClickAtRestore: 808.219, 435.587: 19
+R: ClickAtRestore: 459.827, 440.712: 19
+T: ClickAtRestore: 1250.11, 591.886: 19
+G: ClickAtRestore: 1497.32, 450.961: 19
+H: ClickAtRestore: 955.517, 456.085: 19
+D: ClickAtRestore: 541.239, 502.206: 19
+F: ClickAtRestore: 1338.49, 525.267: 19
+F1: MoveTo: 1338.49, 525.267

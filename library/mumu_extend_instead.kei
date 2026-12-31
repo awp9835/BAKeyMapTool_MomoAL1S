@@ -1,0 +1,14 @@
+﻿
+#MomoAL1S >= 0.4
+#模拟器在不使用内置键位的情况下，补充键位，兼容PC操作习惯
+Include: library/default_zoomsize_mode.kei
+Include: library/mumu_mash_qwe.kei
+Include: library/pause_min.kei
+1: ClickAtRestore: 1349, 933 : 19
+2: ClickAtRestore: 1499, 933 : 19
+3: ClickAtRestore: 1649, 933 : 19
+S: ClickAtRestore: 1826, 937 : 19
+A: ClickAtRestore: 1826, 1013 : 19
+`: KeyPress: Esc
+Include: story.kei
+

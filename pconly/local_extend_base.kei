@@ -1,0 +1,9 @@
+﻿
+#MomoAL1S >= 0.4
+#Include导入列表
+
+Include: library/pc_extend_base.kei
+
+#放入该目录下的.kei文件
+#只要使用 Include: includelist.kei 指令
+#就会自动导入以上列表中所有的.kei文件

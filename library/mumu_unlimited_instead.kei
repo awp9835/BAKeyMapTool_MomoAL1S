@@ -1,0 +1,16 @@
+﻿
+#MomoAL1S >= 0.4
+#模拟器无限制决战（爬塔）键位
+#需关闭模拟器内置键位
+
+Include: library/default_zoomsize_mode.kei
+Include: library/pause_min.kei
+
+`: KeyPress: Esc
+1: ClickAtRestore: 1200, 960: 19
+2: ClickAtRestore: 1320, 960: 19
+3: ClickAtRestore: 1440, 960: 19
+4: ClickAtRestore: 1560, 960: 19
+5: ClickAtRestore: 1680, 960: 19
+S: ClickAtRestore: 1826, 937 : 19
+A: ClickAtRestore: 1826, 1013 : 19

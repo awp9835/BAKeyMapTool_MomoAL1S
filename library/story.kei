@@ -1,0 +1,7 @@
+﻿
+#MomoAL1S >= 0.4
+#按方向键以选择一个剧情选项
+Up: ClickAtRestore: 1000, 357: 50
+Right: ClickAtRestore: 1000, 463: 50
+Down: ClickAtRestore: 1000, 562: 50
+Left: ClickAtRestore: 1630, 58: 50

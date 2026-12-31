@@ -1,0 +1,10 @@
+﻿
+#MomoAL1S >= 0.4
+#mumu等模拟器专属增强按键设置，不兼容PC端
+Include: library/default_zoomsize_mode.kei
+Include: library/mumu_mash_qwe.kei
+Include: library/pause_min.kei
+Include: library/story.kei
+
+#使MomoAL1S能触发模拟器内置键位
+Set: HardwareMode

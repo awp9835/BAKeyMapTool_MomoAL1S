@@ -1,0 +1,37 @@
+﻿
+#不使用预设的连点器，因为点位比较多
+
+Include: library/pause_min.kei 	//V和B的逐帧暂停
+`: ClickAtRestore: 1846, 65: 9 	//支持PC端额外的暂停键
+
+#注意，PC端长按任何按键0.5秒将强制取消ex选牌，所以只能立即释放，不能松开释放
+#为兼容PC端，以下所有点位均为立即释放
+
+Space: ClickAtRestore: 866.8, 746.8: 19 	//临战星野点位
+F: ClickAtRestore: 1184.7, 695.7: 19 	//初始团长跳，不砸琴
+G: ClickAtRestore: 1123.9, 693.2: 19 	//团长跳，砸琴
+H: ClickAtRestore: 1238.4, 705.3: 19 	//团长更靠右的一跳
+
+E: ClickAtRestore: 1152.7, 573.2: 19 	//第1轮 第1枪 礼奈打琴 
+//R: ClickAtRestore:  1857.9, 403.65: 19 	//第1轮 第2枪
+R: ClickAtRestore: 1626.7, 438.7: 19 	//第1轮 妥协第2枪
+W: ClickAtRestore:  856.8, 447.5: 19 	//第1轮 第3枪
+
+4: ClickAtRestore: 1021.4,  251.1: 19 	//第2轮 第1枪
+5: ClickAtRestore: 1783.7, 546.75: 19 	//第2轮 第2枪
+Q: ClickAtRestore: 489.8, 531.9: 19 		//第2轮 第3枪
+D: ClickAtRestore: 497.87, 532.34: 19 	//第2轮 第3枪 另一个点
+
+#PC端专用连点器，对模拟器无效
+#F1 F2 F3
+Include: library/pc_mash_f1f2f3.kei
+
+#PC端特性：按下按键时不能鼠标选ex牌
+#解决方案：先移动到点位，再使用对应ex牌的连点器
+Tab: Moveto: 472, 532.3 	//移动到左边礼奈点位
+T: Moveto: 1632.96, 322.98 	//移动到右边礼奈点位
+
+#模拟器专用慢速连点器，鼠标选ex牌，到礼奈Ex连打，PC端无效
+A: LongPressMash: 38: -1: SwipeToRestore: 472, 532.3: 19 		//鼠标选ex牌，到左边点位礼奈Ex连打
+S:  LongPressMash: 38: -1: SwipeToRestore: 1632.96, 322.98: 19 	//鼠标选ex牌，到右边点位礼奈Ex连打
+

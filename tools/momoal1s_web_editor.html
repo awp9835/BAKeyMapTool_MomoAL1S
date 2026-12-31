@@ -1,0 +1,731 @@
+﻿<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+	</head>
+	<body>
+		<style type="text/css">
+			button {height: 30px; text-align:center; 
+				margin: 2px; font-size: 90%; border: 0px; color:#fff;border-radius: 5px; }
+			.blue_button{background-color:#48d;}
+			.blue_button:hover { background-color:#59d; }
+			.blue_button:active{background-color:#37d;}
+			.red_button{background-color:#d44;}
+			.red_button:hover { background-color:#d66; }
+			.red_button:active{background-color:#d22;}
+			.green_button{background-color:#4b4;}
+			.green_button:hover { background-color:#5c5; }
+			.green_button:active{background-color:#4a4;}
+			.purple_button{background-color:#b4a;}
+			.purple_button:hover { background-color:#c5b; }
+			.purple_button:active{background-color:#a39;}
+			.orange_button{background-color:#d74;}
+			.orange_button:hover { background-color:#d85; }
+			.orange_button:active{background-color:#d63;}
+			.darkpurple_button{background-color:#94b;}
+			.darkpurple_button:hover { background-color:#a4c; }
+			.darkpurple_button:active{background-color:#84a;}
+			div{user-select: none;}
+			label{margin-top: 6px; margin-left: 4px; font-size: 16px; user-select: none;}
+			input{ background-color:#eee; height: 26px; width: 48px; font-size: 90%; text-align:center;
+				border: 2px; border-radius: 4px; margin: 2px; margin-top: 6px}
+			input:disabled {
+    			background-color: #eee; 
+    			color: #111; }
+			.gameshot_div{width : 960px; height: 540px;	}
+			.gameshot_canvas{transform-origin:0px 0px;}
+			.scriptbox{margin-top: 0px; width: 600px; height: 92%; min-height: 92%; max-height: 92% ; min-width: 600px; max-width: 600px; padding: 6px; white-space: nowrap;
+					resize: horizontal; box-sizing: border-box; tab-size: 4; overflow: auto; font-size: 14px; font-weight: 400; color: #526; font-family: Consolas, monospace;}
+		</style>
+		<p id = "p_title" style="margin: 0; margin-bottom: 10px; display: flex; justify-content: center; font-size: 28px; font-weight : 400; border: 0px; color:#d7a;">
+			MomoAL1S KeyMaps File Web Editor V0.2</p>
+		<div id = "div_main" style="display:flex; justify-content: center;">
+			<div id = "leftarea" style="display: grid;">
+				<div id= "imagearea" style="display: grid; overflow: hidden;"> 
+					<div class="gameshot_div">
+						<canvas id="gameshot" style="background-color:#999" class = "gameshot_canvas">
+						</canvas>
+					</div>
+					<div style="display: flex;justify-content: space-between; width: 960px;">
+						<button id= "btn_import" class="blue_button" 
+							onclick='document.getElementById("btn_loadshot_input").click();'
+							style="width: 110px;">导入游戏截图</button>
+							<input id = "btn_loadshot_input" accept="image/*" type="file" style="display: none;"></input>
+						<button id= "btn_trim" onclick='clipGameShot();' class="darkpurple_button" style="width: 55px">裁剪</button>
+						<label for = "stdzoomx"> 标准分辨率：</label>
+						<input id = "stdzoomx"  style="width: 58px;"  type="number" step="any" min="1" max="19200" value="1920"></input> 
+						<input id = "stdzoomy"  style="width: 58px;" type="number" step="any" min="1" max="10800" value="1080"></input> 
+						<label for = "curposx" > 鼠标：</label>
+						<input id = "curposx" style="width: 58px;" step="any" disabled value=""></input> 
+						<input id = "curposy" style="width: 58px;" step="any" disabled value=""></input> 
+						<label for = "atcurposx">点击坐标：</label>
+						<input id = "atcurposx" style="width: 58px; "type="number" step="any" min="0" max="19200" value="0"></input> 
+						<input id = "atcurposy" style="width: 58px; "type="number" step="any" min="0" max="10800" value="0"></input> 
+						<button id= "btn_insertpos" class="darkpurple_button" onclick='insertText(getInputCursorPos());'
+							style="width: 110px">插入点位坐标</button>
+					</div>
+				</div>	
+				<div id = "buttonarea" style="margin-top: 0px; display: flex; width: 960px; align-items: flex-end">
+					<div id = "macroarea" style="margin: 1px; display:flex-inline; flex:340">
+						<input type = "checkbox" checked  id = "check_macro" style="margin-bottom:8px; margin-left: 4px; width: 16px; height: 16px; ">
+						</input><label for="check_macro">我已了解：使用宏可能导致账号被封禁</label>
+						<br>
+						<button id= "btn_macro" class="red_button" onclick=
+							'insertGameMacroMap(g_keyname.value + momoSeparatorOut() + "Macro");' 
+							style="width: 70px;">新建宏</button>
+						<button id= "btn_lpmacro" class="red_button" onclick=
+							'insertGameMacroMap(g_keyname.value + momoSeparatorOut() + "LongPressMacro");'
+						 	style="width: 152px;">新建松开时停止的宏</button>
+						<button id= "btn_endmacro" class="orange_button" onclick='insertGameMacroMap("EndMacro");' style="width: 70px;" >宏结束</button>
+						<br> 
+						<button id= "btn_loopstart" class="green_button" onclick=
+							'if(getInputRepeatTimes() != -1)  insertGameMacroMap ("LoopStart", getInputRepeatTimes());
+							 else insertGameMacroMap ("LoopStart");'
+							style="width: 70px;">循环开始</button>
+						<button id= "btn_loopuntil" class="orange_button" onclick='insertGameMacroMap("LoopUntilRelease");' 
+							style="width: 152px;">松开时循环结束</button>
+						<button id= "btn_loopend" class="orange_button" onclick='insertGameMacroMap("LoopEnd");' style="width: 70px;">循环结束</button>
+						<br> 
+						<button id= "btn_mash" class="darkpurple_button" onclick=
+							'if(!g_check_macro.checked) alert("请先了解风险！"); else insertText("Mash" + momoSeparatorOut()
+							+ getInputInterval() + momoSeparatorOut() + getInputRepeatTimes() + momoSeparatorOut());'
+							style="width: 70px;">重复连击</button>
+						<button id= "btn_lpmash" class="red_button" onclick=
+							'if(!g_check_macro.checked) alert("请先了解风险！"); else insertText(g_keyname.value + momoSeparatorOut() 
+							+ "LongPressMash" + momoSeparatorOut() + getInputInterval() + momoSeparatorOut() + getInputRepeatTimes() + momoSeparatorOut());'
+							style="width: 152px;">(宏外)松开停止的连击</button>
+						<button id= "btn_sleep" class="purple_button" onclick='insertGameMacroMap("Sleep", getInputSleepTime());' 
+							style="width: 70px;" >延迟</button>
+						<br> 
+						<button id= "btn_cursave" class="blue_button" onclick='insertGameMacroMap("CursorSave");' style="width: 70px;">指针记位</button>
+						<button id= "btn_curload" class="blue_button" onclick='insertGameMacroMap("CursorLoad");' style="width: 72px;">指针恢复</button>				
+						<button id= "btn_timer" class="purple_button" onclick='insertGameMacroMap("TimerStart");' style="width: 72px;">开始计时</button>
+						<button id= "btn_block" class="purple_button" onclick='insertGameMacroMap("TimerBlock", getInputSleepTime());' 
+							style= "width: 70px;">等待计时</button>
+					</div>
+					<div id = "mousearea" style="margin: 1px; margin-left: 4px; display: flex-inline;flex:340"> 
+						<br> 
+						<span>
+							<input type = "radio" checked id = "select_main" name="mouse_btsl" style="margin-bottom:8px; margin-left: 4px; width: 16px; height: 16px; ">
+							</input><label for="select_main" style="margin-left: 0;">主</label>
+							<input type = "radio" id = "select_left" name="mouse_btsl" style="margin-bottom:8px; margin-left: 4px; width: 16px; height: 16px; ">
+							</input><label for="select_left" style="margin-left: 0;">左</label>
+							<input type = "radio" id = "select_middle" name="mouse_btsl" style="margin-bottom:8px; margin-left: 4px; width: 16px; height: 16px; ">
+							</input><label for="select_middle" style="margin-left: 0;">中</label>
+							<input type = "radio" id = "select_right" name="mouse_btsl" style="margin-bottom:8px; margin-left: 4px; width: 16px; height: 16px; ">
+							</input><label for="select_right" style="margin-left: 0;">右</label>
+						</span>
+						<input type = "checkbox" checked id = "check_moveto" style="margin-bottom:1px; margin-left: 4px; width: 16px; height: 16px; ">
+						</input><label for="check_moveto">单击前先移动</label>
+						<br> 
+						<button id= "btn_click" class="darkpurple_button" onclick='insertButtonAtMap("Click");' style="width: 70px;">单击</button>
+						<button id= "btn_press" class="darkpurple_button" onclick='insertButtonAtMap("Press");' style="width: 70px;">按钮同步</button>
+						<button id= "btn_down" class="blue_button" onclick='insertButtonMap("Down", undefined, "Left");' style="width: 70px;">按下</button>
+						<button id= "btn_up" class="blue_button" onclick='insertButtonMap("Up", undefined, "Left");' style="width: 70px;">弹起</button>
+						<br> 
+						<button id= "btn_move" style="width: 70px;" class="darkpurple_button" s
+							onclick='insertGameNormalMap("MoveTo", getInputCursorPos());' >移动</button>
+						<button id= "btn_clrs" style="width: 70px;" class="darkpurple_button" 
+							onclick=
+							'if(getInputInterval() > 0) insertButtonMap("ClickAtRestore", getInputCursorPos() 
+							+ momoSeparatorOut() + getInputInterval());
+							else insertButtonMap("ClickAtRestore", getInputCursorPos());
+							'>点击归位</button>
+						<button id= "btn_hold" style="width: 70px;" class="darkpurple_button" 
+							onclick='
+							if(g_check_moveto.checked) 
+							{
+								if(getInputInterval() > 0) insertButtonMap("PressAtRestore", getInputCursorPos() + momoSeparatorOut() + getInputInterval());
+								else insertButtonMap("PressAtRestore", getInputCursorPos());
+							}
+							else insertButtonMap("Hold", getInputSleepTime(), "Left");
+							'>点位保持</button>
+						<button id= "btn_swfrom" style="width: 70px;" class="orange_button" 
+							onclick='insertButtonMap("SwipeFrom", getInputCursorPos() + momoSeparatorOut() + getInputSleepTime());
+							if(ga_firstalert[0] > 0) {alert("注意：按下任何键盘按键时，PC端将屏蔽鼠标选牌。"); ga_firstalert[0]--;}
+							'>点位拖来</button>
+						<br> 
+						<button id= "btn_swto" style="width: 70px;" class="orange_button" 
+							onclick='insertButtonMap("SwipeTo", getInputCursorPos() + momoSeparatorOut() + getInputSleepTime());
+							if(ga_firstalert[1] > 0) {alert("注意：按下任何键盘按键时，PC端将屏蔽鼠标选牌。"); ga_firstalert[1]--;}
+							'>拖至点位</button>
+						<button id= "btn_swtors" style="width: 70px;" class="orange_button" 
+							onclick='if(getInputInterval() > 0) insertButtonMap("SwipeToRestore", getInputCursorPos() 
+							+ momoSeparatorOut() + getInputSleepTime() + momoSeparatorOut() + getInputInterval());
+							else insertButtonMap("SwipeToRestore", getInputCursorPos() 
+							+ momoSeparatorOut() + getInputSleepTime());
+							if(ga_firstalert[2] > 0) {alert("注意：按下任何键盘按键时，PC端将屏蔽鼠标选牌。"); ga_firstalert[2]--;}
+							'>拖至归位</button>				
+						<button id= "btn_swbtwn" style="width: 70px;" class="orange_button" 
+							onclick='insertSwipeBetweenMap("SwipeBetween");	
+							if(ga_firstalert[3] > 0) {alert("注意：按下任何键盘按键时，PC端将屏蔽鼠标选牌。"); ga_firstalert[3]--;}
+							'>两点拖动</button>
+						<button id= "btn_swbtrs" style="width: 70px;" class="orange_button" 
+							onclick='if(getInputInterval() > 0) insertSwipeBetweenMap("SwipeBetweenRestore", undefined, getInputInterval()); 
+							else  insertSwipeBetweenMap("SwipeBetweenRestore"); 
+							if(ga_firstalert[4] > 0) {alert("注意：按下任何键盘按键时，PC端将屏蔽鼠标选牌。"); ga_firstalert[4]--;}
+							'>拖动归位</button>
+						<br> 
+						<button id= "btn_wdown" style="width: 70px;" class="blue_button" 
+							onclick='insertGameNormalMap("WheelScroll", "1");'>滚轮向下</button>
+						<button id= "btn_wup" style="width: 70px;" class="blue_button" 
+							onclick='insertGameNormalMap("WheelScroll", "-1");'>滚轮向上</button>				
+						<button id= "btn_keyclick" style="width: 70px;" class="green_button" onclick=
+							'if(g_check_moveto.checked) insertGamekeyMap("Key" + getInputButton() + "ClickAt", getInputCursorPos());
+							else insertGamekeyMap("Key" + getInputButton() + "Click");
+							if(ga_firstalert[5] > 0) {alert("该功能仅限PC端，不适用于模拟器。"); ga_firstalert[5]--;}
+							'>按键点放</button>
+						<button id= "btn_keyclrs" style="width: 70px;" class="green_button" onclick=
+							'if(getInputInterval() > 0)insertGamekeyMap("Key" + getInputButton() + "ClickAtRestore",
+								 getInputCursorPos() + momoSeparatorOut() + getInputInterval());
+							else insertGamekeyMap("Key" + getInputButton() + "ClickAtRestore", getInputCursorPos());
+							if(ga_firstalert[6] > 0) {alert("该功能仅限PC端，不适用于模拟器。"); ga_firstalert[6]--;}
+							'>按键点回</button>
+					
+					</div>
+										
+					<div id = "keyarea" style="margin: 1px; display: flex-inline;">
+						<span>
+						<label for = "keyname">按键：</label> 
+						<input id= "keyname" disabled value="Q"  style="width: 71px;"> </label>
+						<label for = "check_gamekey">游戏按键：</label> 
+						<input id= "gamekey" disabled value="G" style="width: 71px;"> </label>
+						</span>
+						<br>
+						<label for = "millssleep" >等待时间：</label> 
+						<input id= "millssleep" type="number" value="19" step="1" min = "0" max = "99999" style="width: 55px;"> </label>
+						<input type = "checkbox" id = "check_gamekey" name="key_tpsl" style="margin-left: 4px; width: 16px; height: 16px; ">
+						</input><label for="check_gamekey">检测为游戏按键</label>
+						<br> 
+						<label for = "millsinterval">归位延迟：</label> 
+						<input id= "millsinterval" type="number" value="19" step="1" min = "0" max = "99999" style="width: 55px;"> </label>
+						<label for = "repeattimes">重复次数：</label> 
+						<input id= "repeattimes"  type="number" value="-1" step="1" min = "-1" max = "99999" style="width: 55px;"> </label>
+						<br> 
+						<button id= "btn_keyname" class="red_button" onclick='insertKeymapLead();' style="width: 70px;">新建映射</button>
+						<button id= "btn_separt" class="red_button" onclick='insertKeyname();' style="width: 70px;">插入键名</button>
+						<button id= "btn_comma" class="blue_button" onclick='insertText(momoSeparatorOut());'style="width: 70px;">分隔冒号</button>
+						<button id= "btn_line" class="green_button" onclick='insertText("\n");'style="width: 70px;">换行符</button>
+						<br> 
+						<button id= "btn_key" class="purple_button" onclick='insertGamekeyMap("KeyPress");' style="width: 70px;">键盘按键</button>
+						<button id= "btn_keydown" class="purple_button" onclick='insertGamekeyMap("KeyDown");' style="width: 70px;">按键按下</button>
+						<button id= "btn_keyup" class="purple_button" onclick='insertGamekeyMap("KeyUp");' style="width: 70px;">按键弹起</button>
+						<button id= "btn_keyhold" class="darkpurple_button" onclick='insertGamekeyMap("KeyHold", getInputSleepTime());' style="width: 70px;">按键持续</button>
+					</div>
+				</div>
+			</div>
+			<div id = "inputarea" style="margin: 8px; margin-top: 0px; min-width: 270px;">
+				<textarea id= "keicontent"  wrap="soft" spellcheck="false"	tabindex = none; maxlength="1048576" class="scriptbox"></textarea>
+				<br>
+				<div style="display: inline-flex;justify-content: center;">
+					<button id= "btn_undo" class="orange_button"  onclick='undoTextarea(1);' style="width: 70px;">撤销</button>
+					<button id= "btn_copy" class="blue_button"  onclick='
+							navigator.clipboard.writeText(g_textarea.value).then(function() {
+							alert("复制成功，请粘贴至.kei文件。\n注意：.kei文件必须使用utf-8编码，且只能在MomoAL1S运行目录及子目录下使用。");
+    					}, function(err) {
+        					alert("复制失败");
+    					});' style="width: 70px;">复制</button>
+					<button id= "btn_clear" class="green_button"  onclick='clearTheTextarea(true)' style="width: 70px;">清空</button>
+					<button id = "btn_read" class="darkpurple_button"  
+						onclick='document.getElementById("btn_read_input").click();'
+						style="width: 70px;">打开</button>
+						<input id = "btn_read_input" accept=".kei" type="file" style="display: none;"></input>
+					<button id= "btn_save" class="red_button" onclick='saveTextareaAsFile();' style="width: 70px;">保存</button>
+					<button id= "btn_readwsver" class="darkpurple_button" onclick='alert("该功能计划开发中。");' style="width: 100px;">拉取自WS版</button>
+					<button id= "btn_savewsver" class="red_button" onclick='alert("该功能计划开发中。");' style="width: 120px;">热推送至WS版</button>
+				</div>
+				<br>
+				<div style="width: 600px;"> 
+					<label for = "inputarea" id= "hint" >提示：时间单位毫秒；循环-1次为无限次。</label>
+					<label for = "localport" id= "hint" >MomoAL1S-WS本地端口：</label>
+					<input id = "localport"  style="width: 65px;"  type="number" step="any" min="0" max="65535" value="3030"></input> 
+				</div>
+			</div>
+		</div>
+	</body>
+	<script>
+	const IMAGE_URL_MOMOAL1S_ICON = "momoal1s.png";
+	function Sleep(ms) {return new Promise(resolve => setTimeout(resolve, ms));	}
+	function momoSeparatorOut(){return ": ";}
+	function cursorSeparatorOut(){return ", ";}
+	function getInputSleepTime()
+	{
+		return g_millssleep.checkValidity() ? g_millssleep.value : ((g_millssleep.value = g_millssleep.min));
+	}
+	function getInputInterval()
+	{
+		return g_millsinterval.checkValidity() ? g_millsinterval.value : ((g_millsinterval.value = g_millssleep.min));
+	}
+	function getInputButton(mainbutton)
+	{
+		if(g_select_left.checked) return "Left";
+		else if(g_select_middle.checked) return "Middle";
+		else if(g_select_right.checked) return "Right";
+		else return (mainbutton == undefined) ? "" : mainbutton;
+	}
+	function getInputRepeatTimes()
+	{
+		return g_repeattimes.checkValidity() ? g_repeattimes.value : ((g_repeattimes.value = g_millssleep.min));
+	}
+	function getInputCursorPos()
+	{
+		return g_atcurposx.value + cursorSeparatorOut() + g_atcurposy.value;
+	}
+	function insertKeyname()
+	{
+		insertText(g_keyname.value + " ");
+	}
+	function insertKeymapLead()
+	{
+		const str = g_textarea.value;
+		const start = g_textarea.selectionStart;
+		if(start >= 1 && str.slice(start - 1, start) != "\n") insertText("\n" + g_keyname.value + ": ");
+		else insertText(g_keyname.value + momoSeparatorOut());
+	}
+	function insertGamekeyMap(maptype, param)
+	{				
+		if(param == undefined) insertText(maptype + momoSeparatorOut() + g_gamekey.value + "\n");
+		else insertText(maptype + momoSeparatorOut() + g_gamekey.value + momoSeparatorOut() + param + "\n");
+	}
+	function insertGameNormalMap(maptype, param)
+	{				
+		if(param == undefined) insertText(maptype + "\n");
+		else insertText(maptype + momoSeparatorOut() + param + "\n");
+	}	
+	function insertGameMacroMap(maptype, param)
+	{				
+		if(!g_check_macro.checked) alert("请先了解风险！");
+		else if(param == undefined) insertText(maptype + "\n");
+		else insertText(maptype + momoSeparatorOut() + param + "\n");
+	}	
+	function insertButtonAtMap(maptype, param)
+	{
+		if(g_check_moveto.checked) insertButtonMap(maptype + "At" + momoSeparatorOut() + getInputCursorPos(), param);
+		else insertButtonMap(maptype, param);
+	}
+	function insertButtonMap(maptype, param, mainbutton)
+	{				
+		if(param == undefined) insertText(getInputButton(mainbutton) + maptype + "\n");
+		else insertText(getInputButton(mainbutton) + maptype + momoSeparatorOut() + param + "\n");
+	}
+	function getInputSecondaryPos() 
+	{ 
+		return "0, 0";
+	}
+	function insertSwipeBetweenMap(maptype, mainbutton, extraparams)
+	{				
+		const startpos = g_textarea.selectionStart;
+		const endpos = g_textarea.selectionEnd;
+		const currentText = g_textarea.value;
+		var text = getInputButton(mainbutton) + maptype + momoSeparatorOut() + getInputCursorPos() + momoSeparatorOut() ;
+		var selecta = startpos + text.length;
+		text += getInputSecondaryPos();
+		var selectb = startpos + text.length; 
+		text += momoSeparatorOut() + getInputSleepTime() ;
+		if(extraparams != undefined) text += momoSeparatorOut() + extraparams;
+		text += "\n";
+		g_textarea.value = currentText.substring(0, startpos) + text + currentText.substring(endpos, currentText.length);
+		g_textarea.setSelectionRange(selecta, selectb); 
+    	g_textarea.focus(); 
+		recordTextareaHistory();
+	}
+	function insertText(text) 
+	{
+		const startpos = g_textarea.selectionStart;
+		const endpos = g_textarea.selectionEnd;
+		const currentText = g_textarea.value;
+		g_textarea.value = currentText.substring(0, startpos) + text + currentText.substring(endpos, currentText.length);
+		g_textarea.setSelectionRange(startpos + text.length, startpos + text.length); 
+    	g_textarea.focus(); 
+		recordTextareaHistory();
+	}
+	function recordTextareaHistory(event) 
+	{
+		const maxundo = 256;
+		if(g_lasthindex < maxundo) ga_texthistory = ga_texthistory.slice(0, 1 + g_lasthindex++);
+		else ga_texthistory = ga_texthistory.slice(1, maxundo + 1);
+		ga_texthistory.push([g_textarea.value, g_textarea.selectionStart, g_textarea.selectionEnd]);
+	}
+	function undoTextarea() 
+	{ 
+		if (g_lasthindex >= 1) 
+		{
+			g_textarea.value = ga_texthistory[--g_lasthindex][0]; 
+			g_textarea.selectionStart = ga_texthistory[g_lasthindex][1]; 
+			g_textarea.selectionEnd = ga_texthistory[g_lasthindex][2]; 
+		}
+		g_textarea.focus();
+	}
+	function saveTextareaAsFile() 
+	{ 
+		const blob = new Blob([g_textarea.value], { type: "text/plain" });
+    	const url = URL.createObjectURL(blob);
+		const link = document.createElement("a");
+		link.href = url;
+		link.download = "unnamed.kei";
+		document.body.appendChild(link);
+		link.click();
+		document.body.removeChild(link);
+		URL.revokeObjectURL(url);
+		alert("已保存到下载目录，请将" + link.download + "文件重命名，并移动到\"MomoAL1S\"运行目录或子目录下使用。");
+	}
+	function redoTextarea() 
+	{ 
+		if (g_lasthindex >= 0 && g_lasthindex + 1 < ga_texthistory.length) 
+		{
+			g_textarea.value = ga_texthistory[++g_lasthindex][0]; 
+			g_textarea.selectionStart = ga_texthistory[g_lasthindex][1]; 
+			g_textarea.selectionEnd = ga_texthistory[g_lasthindex][2]; 
+		}
+		g_textarea.focus();
+	}
+	function setDefaultStdZoomSize()
+	{
+		g_stdzoomx.value = dv_stdzoomx; g_stdzoomy.value = dv_stdzoomy;
+	}
+	function onChangeGlobalZoom()
+	{
+		if(!g_stdzoomx.checkValidity() || !g_stdzoomy.checkValidity()) 
+		{
+			setDefaultStdZoomSize();
+			alert("标准分辨率输入错误，已恢复默认。");
+		}
+		else alert("修改标准分辨率影响全局鼠标位置计算，将导致已输入的点位错位，同时必须把Set" + momoSeparatorOut()
+		 	+ "ZoomSize" + momoSeparatorOut() + "的参数修改为标准分辨率，否则后续点位也将错位！");
+	}
+
+	const gc_translist = [["Escape", "Esc"], ["PrintScreen", "PrintScreen"], ["ScrollLock", "ScrollLock"], ["Pause", "Pause"], 
+			["CapsLock", "CapsLock"], ["NumLock", "NumLock"] ,["ShiftLeft", "LeftShift"], ["ShiftRight", "RightShift"], 
+			["ControlLeft", "LeftCtrl"], ["ControlRight", "RightCtrl"], ["AltLeft", "LeftAlt"], ["AltRight", "RightAlt"], 
+			["Space", "Space"], ["Enter", "Enter"], ["Backspace", "Backspace"], ["Tab", "Tab"], 
+			["Delete", "Delete"], ["Insert", "Insert"], ["Home", "Home"], ["End", "End"], ["PageUp", "PageUp"], ["PageDown", "PageDown"], 
+			["ArrowUp", "Up"], ["ArrowDown", "Down"], ["ArrowLeft", "Left"], ["ArrowRight", "Right"], 
+			["Backquote", "`"], ["Minus", "-"], ["Equal", "="], ["BracketLeft", "["], ["BracketRight", "]"], ["Backslash", "\\"], ["Semicolon", ";"],
+			["Quote", "\'"], ["Comma", ","], ["Period", "."], ["Slash", "/"], ["NumpadDecimal", "Num."], ["NumpadEnter", "Enter"], 
+			["NumpadAdd", "+"], ["NumpadSubtract", "Num-"], ["NumpadMultiply", "*"], ["NumpadDivide", "Num/"]
+	];
+	function transKeyname(event)
+	{
+		if(event.code.startsWith("Key")) return event.code.substring(3);
+		else if(event.code.startsWith("Digit")) return event.code.substring(5);
+		else if(event.code.startsWith("F")) return event.code;
+		for(var i = 0; i < gc_translist.length; i++)
+		{
+			if(event.code == gc_translist[i][0]) return gc_translist[i][1];
+		}
+		if(event.code.startsWith("Numpad")) return "Num" + event.code.substring(6);
+		return undefined;
+	}
+	function makeSetZoomSizeString()
+	{
+		return "Set" + momoSeparatorOut() + "ZoomSize"+ momoSeparatorOut() +
+			g_stdzoomx.value + cursorSeparatorOut() + g_stdzoomy.value;
+	}
+	function clearTheTextarea(userdo)
+	{
+		
+		if((g_stdzoomx.value != dv_stdzoomx || g_stdzoomy.value != dv_stdzoomy)
+			&& confirm("是否恢复默认的标准分辨率("+ dv_stdzoomx +"*" + dv_stdzoomy +")？")) setDefaultStdZoomSize();
+		g_textarea.value = makeSetZoomSizeString() + "\n"
+		g_textarea.selectionStart = g_textarea.selectionEnd = g_textarea.value.length;
+		if(userdo) 
+		{
+			recordTextareaHistory();
+			g_textarea.focus();
+		}
+	}
+	function adaptWindowResize()
+	{
+		if(window.innerWidth < 1300) 
+		{
+			document.getElementById("div_main").style.justifyContent = "left";
+			document.getElementById("p_title").style.justifyContent = "left";
+			document.getElementById("p_title").style.marginLeft = "30%";
+		}
+		else 
+		{
+			document.getElementById("div_main").style.justifyContent = "center";
+			document.getElementById("p_title").style.justifyContent = "center";
+			document.getElementById("p_title").style.marginLeft = "0";
+		}
+	}
+	function initCanvasZoom()
+	{
+		const canvas_pagesize = [960, 540];
+		const cavas_scale = 4;
+		g_canvas_gameshot.width = canvas_pagesize[0] * cavas_scale;
+		g_canvas_gameshot.height = canvas_pagesize[1] * cavas_scale;
+		gv_gameshot_cursor_scale = 5;
+		g_canvas_gameshot.style.width = (g_canvas_gameshot.width * gv_gameshot_cursor_scale) + "px";
+		g_canvas_gameshot.style.height = (g_canvas_gameshot.height * gv_gameshot_cursor_scale) + "px";
+		g_canvas_gameshot.style.transform = "scale(" + (1.0 / (cavas_scale * gv_gameshot_cursor_scale) ) + ")";
+	}
+	function loadGameShot(event) 
+	{
+		if(event.target.value != null 
+			&& event.target.files && event.target.files.length == 1)
+		{	
+			const file = event.target.files[0];
+			if (!file.type.match("image.*")) {alert("请选择游戏截图文件！"); return;}
+			const reader = new FileReader(); 
+			reader.onload = function(fevent) {
+				var image = new Image();
+				image.onload = function() {
+					g_context_gameshot.drawImage(image, 0, 0 , image.width, image.height, 
+					0 , 0, g_canvas_gameshot.width, g_canvas_gameshot.height);
+				};
+				image.src = fevent.target.result;
+			};
+			reader.readAsDataURL(file);
+			event.target.value = null;
+			g_atcurposx.value = g_atcurposy.value = 0;
+			alert("已导入截图，请裁剪掉游戏外区域，并按需裁剪窗口标题栏及边框（PC端及Mumu等主流模拟器需要裁剪）。");
+		}
+	}	
+	function clipGameShot()
+	{
+		const xrate = g_atcurposx.value / g_stdzoomx.value - 0.5;
+		const yrate = g_atcurposy.value / g_stdzoomy.value - 0.5;
+		var cut_conor = Math.abs(Math.abs(xrate) - Math.abs(yrate)) < 0.05;
+		const cut_x =  Math.abs(xrate) < 0.5 && (Math.abs(xrate) > Math.abs(yrate) || cut_conor);
+		const cut_y =  Math.abs(yrate) < 0.5 && (Math.abs(xrate) < Math.abs(yrate) || cut_conor);
+		cut_conor = cut_x && cut_y;
+		if(cut_x || cut_y)
+		{
+			const cut = confirm("是否裁剪掉" + (cut_x ? " x=" + g_atcurposx.value: "") +  (cut_y ? " y=" + g_atcurposy.value: "") + " "
+				+ (cut_x ? ((xrate <= 0) ? "左": "右") : "") + (cut_y ? ((yrate <= 0) ? "上": "下") : "")
+				+ (cut_conor ? "角": (cut_x ? "边" : "方")) + "的区域？");
+			if(cut)
+			{
+				var newpos = [0, 0, g_canvas_gameshot.width, g_canvas_gameshot.height];
+				if(cut_x) newpos[(xrate <= 0) ? 0 : 2] = g_canvas_gameshot.width * g_atcurposx.value / g_stdzoomx.value;
+				if(cut_y) newpos[(yrate <= 0) ? 1 : 3] = g_canvas_gameshot.height * g_atcurposy.value / g_stdzoomy.value;
+				g_context_gameshot.drawImage(g_canvas_gameshot, newpos[0], newpos[1] , newpos[2] - newpos[0], newpos[3] - newpos[1], 
+					0 , 0, g_canvas_gameshot.width, g_canvas_gameshot.height);
+			}
+		}
+		else alert("请先点击选择一个顶点或一条边。");
+	}
+	function loadFromFile(event) 
+	{
+		if(event.target.value != null 
+			&& event.target.files && event.target.files.length == 1)
+		{	
+			const file = event.target.files[0];
+			if(!event.target.value.endsWith(".kei")) //if (!file.type.match(".kei")) dosen't work at indows
+			{
+				alert("请选择适用于MomoAL1S的.kei文件！"); return;
+			} 
+			const reader = new FileReader(); 
+			reader.onload = function(fevent) {
+				recordTextareaHistory();
+				var str =  fevent.target.result;
+				if(!str.endsWith("\n")) str += "\n";
+				g_textarea.value = str;
+				g_textarea.selectionStart = g_textarea.selectionEnd = g_textarea.value.length;
+				g_textarea.scrollTop = g_textarea.scrollHeight;
+				g_textarea.focus();
+			};
+			reader.readAsText(file, "utf-8");
+			event.target.value = null;
+			alert("已读取.kei文件，请留意标准分辨率与ZoomSize是否匹配！");
+		}
+	}
+	function loadLastQuitData()
+	{
+		var quitdata = localStorage.getItem("momoal1s_zoomx_quitdata");
+		if(quitdata != null) g_stdzoomx.value = quitdata;
+		quitdata = localStorage.getItem("momoal1s_zoomy_quitdata");
+		if(quitdata != null) g_stdzoomy.value = quitdata;		
+		quitdata = localStorage.getItem("momoal1s_kei_text_quitdata");
+		if(quitdata != null) 
+		{
+			g_textarea.value = quitdata;
+			g_textarea.scrollTop = g_textarea.scrollHeight;
+		}
+		else clearTheTextarea(false);
+		
+		quitdata = localStorage.getItem("momoal1s_canvas_quitdata");
+		if(quitdata != null)
+		{
+	        var oldimage = new Image();
+	        oldimage.onload = function() { g_context_gameshot.drawImage(oldimage, 0, 0); };
+	        oldimage.src = quitdata;
+		}
+		else
+		{
+	        var oldimage = new Image();
+	        oldimage.onload = function() {
+				g_context_gameshot.drawImage(oldimage, 0, 0, oldimage.width, oldimage.height,
+					0, 0, g_canvas_gameshot.width, g_canvas_gameshot.height);
+	        };
+	        oldimage.src = IMAGE_URL_MOMOAL1S_ICON;
+		}
+		
+		window.addEventListener("beforeunload", function(){
+			localStorage.setItem("momoal1s_zoomx_quitdata", g_stdzoomx.value);
+			localStorage.setItem("momoal1s_zoomy_quitdata", g_stdzoomy.value);
+			localStorage.setItem("momoal1s_kei_text_quitdata", g_textarea.value);
+			var image_base64 =  g_canvas_gameshot.toDataURL('image/png');
+			var comprate = 0.9;
+			const max_storage_size = 2 * 1024 * 1024; //2MB
+			while (image_base64.length > max_storage_size && comprate > 0)
+			{
+				image_base64 =  g_canvas_gameshot.toDataURL('image/jpeg', comprate);
+				comprate -= 0.1;
+			}
+			localStorage.setItem("momoal1s_canvas_quitdata", image_base64);
+		})
+	}
+	addEventListener("DOMContentLoaded", function() 
+	{
+		ga_firstalert = [1,1,1,1,1,1,1]; 
+
+		dv_stdzoomx = 1920; dv_stdzoomy = 1080;
+
+		g_canvas_gameshot = document.getElementById("gameshot");
+		g_context_gameshot = g_canvas_gameshot.getContext('2d');
+
+		g_stdzoomx = document.getElementById("stdzoomx");
+		g_stdzoomy = document.getElementById("stdzoomy");
+		g_curposx = document.getElementById("curposx");
+		g_curposy = document.getElementById("curposy");
+		g_atcurposx = document.getElementById("atcurposx");
+		g_atcurposy = document.getElementById("atcurposy");
+		g_check_macro = document.getElementById("check_macro");
+		gr_last_leftbutton = g_select_main = document.getElementById("select_main");
+		g_select_left = document.getElementById("select_left");
+		g_select_middle = document.getElementById("select_middle");
+		g_select_right = document.getElementById("select_right");
+		g_check_moveto = document.getElementById("check_moveto");
+		g_keyname = document.getElementById("keyname");
+		g_gamekey = document.getElementById("gamekey");
+		g_millssleep = document.getElementById("millssleep");
+		g_millsinterval = document.getElementById("millsinterval");
+		g_repeattimes = document.getElementById("repeattimes");
+		g_check_gamekey = document.getElementById("check_gamekey");
+
+		g_textarea = document.getElementById("keicontent");
+		
+		initCanvasZoom();
+		loadLastQuitData();
+		
+		const initlen = g_textarea.value.length;
+		g_textarea.setSelectionRange(initlen, initlen); 
+		ga_texthistory = [[g_textarea.value, initlen, initlen]];
+		g_lasthindex = 0;
+		recordTextareaHistory();
+
+		g_textarea.addEventListener("input", recordTextareaHistory);
+		g_textarea.addEventListener("selectionchange", function(event){
+			ga_texthistory[g_lasthindex] = [ga_texthistory[g_lasthindex][0], g_textarea.selectionStart, g_textarea.selectionEnd];
+		});	
+
+
+		adaptWindowResize();
+		window.addEventListener("resize", function(){
+			adaptWindowResize();
+		});
+
+	
+		document.addEventListener("keydown", function(event) {
+			const activeelem = document.activeElement;
+			if ((event.ctrlKey || event.metaKey) && event.code == "KeyZ")
+			{
+				event.preventDefault(); undoTextarea(); 
+			} 
+			else if ((event.ctrlKey || event.metaKey) && event.code == "KeyY") 
+			{ 
+				event.preventDefault(); redoTextarea();
+			}	
+			else if ((event.ctrlKey || event.metaKey) && event.code == "KeyS")
+			{
+				event.preventDefault(); saveTextareaAsFile(); 
+			} 
+			else if(activeelem != g_textarea ||  event.code.startsWith("F") || event.code == 'Escape')
+			{
+				const keyn = transKeyname(event);
+				if(keyn != undefined)
+				{
+					if(g_check_gamekey.checked) g_gamekey.value = keyn;
+					else g_keyname.value = keyn;
+				} 
+			}
+			else if(event.code == 'Tab')
+			{
+				event.preventDefault(); 
+				if(activeelem == g_textarea)insertText("\t");
+			}
+			if(activeelem != undefined || event.code.startsWith("F"))
+			{
+				const tagname = activeelem.tagName.toUpperCase();
+				if(event.code.startsWith("F") || tagname != "INPUT" && tagname != "TEXTAREA") event.preventDefault(); 
+			}
+		});
+		g_check_moveto.addEventListener("change", function (){
+			if(g_check_moveto.checked)
+			{
+				document.getElementById("btn_click").className = "darkpurple_button";	
+				document.getElementById("btn_press").className = "darkpurple_button";	
+				document.getElementById("btn_keyclick").className = "green_button";	
+				document.getElementById("btn_hold").className = "darkpurple_button";	
+				document.getElementById("btn_hold").textContent= "点位保持";
+			}
+			else
+			{
+				document.getElementById("btn_click").className = "blue_button";	
+				document.getElementById("btn_press").className = "blue_button";	
+				document.getElementById("btn_keyclick").className = "blue_button";
+				document.getElementById("btn_hold").className = "purple_button";
+				document.getElementById("btn_hold").textContent= "按钮保持";
+			}
+
+		});
+		g_canvas_gameshot.addEventListener("mousemove", function(event){
+			event.preventDefault();
+			g_curposx.value =  (g_stdzoomx.value * event.offsetX / (g_canvas_gameshot.width * gv_gameshot_cursor_scale)).toFixed(6) * 100000.0 / 100000.0; 
+			g_curposy.value = (g_stdzoomy.value * event.offsetY / (g_canvas_gameshot.height * gv_gameshot_cursor_scale)).toFixed(6)* 100000.0 / 100000.0; 
+		});
+		g_canvas_gameshot.addEventListener("mousedown", function(event){
+			g_atcurposx.value = g_curposx.value;
+			g_atcurposy.value = g_curposy.value;
+			event.preventDefault();
+			if(g_select_main.checked) gr_last_leftbutton =  g_select_main;
+			else if(g_select_left.checked) gr_last_leftbutton =  g_select_left;
+			if (event.button == 0 && (g_select_middle.checked || g_select_right.checked)) 
+			{
+				g_select_middle.checked = g_select_right.checked = false;
+				gr_last_leftbutton.checked  = true;
+			}
+			else if(event.button == 1)
+			{
+				g_select_main.checked = g_select_left.checked = g_select_right.checked = false;
+				g_select_middle.checked  = true;
+			}
+			else if(event.button == 2)
+			{
+				g_select_main.checked = g_select_left.checked = g_select_middle.checked = false;
+				g_select_right.checked  = true;
+			}
+		});
+		g_canvas_gameshot.addEventListener("contextmenu", function(event){
+			event.preventDefault();
+		});
+
+		g_stdzoomx.addEventListener("change", onChangeGlobalZoom);
+		g_stdzoomy.addEventListener("change", onChangeGlobalZoom);
+		g_canvas_gameshot.addEventListener("mouseover", function(){g_stdzoomx.blur(); g_stdzoomy.blur();});
+		document.getElementById("buttonarea").addEventListener("mouseover", function(){g_stdzoomx.blur(); g_stdzoomy.blur();});
+		document.getElementById("inputarea").addEventListener("mouseover", function(){g_stdzoomx.blur(); g_stdzoomy.blur();});
+
+		g_stdzoomy.addEventListener("mouseout", function(event){event.target.blur()});
+		g_stdzoomy.addEventListener("mouseout", function(event){event.target.blur()});
+		
+		document.getElementById("btn_read_input").addEventListener("change", loadFromFile);
+		document.getElementById("btn_loadshot_input").addEventListener("change", loadGameShot);
+
+
+	});
+	</script>
+</html>

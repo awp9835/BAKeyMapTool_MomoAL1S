@@ -1,0 +1,36 @@
+﻿
+#MomoAL1S >= 0.4
+#PC端每秒62.5次连点（间隔16毫秒），将ex技能释放到鼠标指针位置，不兼容模拟器
+
+#注意，PC端长按任何按键0.5秒将强制取消ex选牌，可能导致卡ex
+#解决方案：用连按、间歇性长按替代一直长按
+
+Q: Macro 
+	LoopStart
+	KeyClick:  1 	//按一次1点一次鼠标
+	Sleep: 5 		//固定值5
+	LeftClick 		//额外点一次鼠标防止卡ex
+	Sleep: 11		//可修改的值
+	LoopUntilRelease
+EndMacro
+W: Macro 
+	LoopStart
+	KeyClick:  2 	//按一次2点一次鼠标
+	Sleep: 5 		//固定值5
+	LeftClick 		//额外点一次鼠标防止卡ex
+	Sleep: 11		//可修改的值
+	LoopUntilRelease
+EndMacro
+E: Macro 
+	LoopStart
+	KeyClick:  3	//按一次3点一次鼠标
+	Sleep: 5 		//固定值5
+	LeftClick 		 //额外点一次鼠标防止卡ex
+	Sleep: 11		//可修改的值
+	LoopUntilRelease
+EndMacro
+
+#以下旧版指令容易卡EX，已废弃，不如使用Macro
+//Q: LongPressMash: 16 : -1: KeyClick: 1
+//W: LongPressMash: 16 : -1: KeyClick: 2
+//E: LongPressMash: 16 : -1: KeyClick: 3

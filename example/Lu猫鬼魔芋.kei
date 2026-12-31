@@ -1,0 +1,13 @@
+﻿
+
+Include: local_extend_base.kei 	//加载导入列表
+
+#注意，PC端长按任何按键0.5秒将强制取消ex选牌，所以只能立即释放，不能松开释放
+4: ClickAtRestore: 681.6, 793.9: 19 	//魔芋1
+5: ClickAtRestore: 752, 786.4: 19 	//魔芋2
+R: ClickAtRestore: 887.5, 566.7: 19 	//团长
+T: ClickAtRestore: 1171.2, 697.9 : 19 	//团长2
+
+D: ClickAtRestore: 1143.5, 560.3: 19 	//猫鬼中心偏左
+Space: ClickAtRestore: 1160.5, 566.7: 19 	//猫鬼中心
+F: ClickAtRestore: 1166.9, 585.9: 19 	//猫鬼中心偏右

@@ -1,0 +1,10 @@
+﻿
+Include: local_extend_base.kei  //加载导入列表
+
+//BV15xhj6EEAR
+D: ClickAtRestore:  1136.59, 593.294  :19
+F: ClickAtRestore:   1327.95, 549.631 :19
+R: ClickAtRestore:  1031.28, 341.593  :19
+T: ClickAtRestore:  872.027, 765.375  :19
+G: ClickAtRestore:  743.599, 690.892  :19
+Space: ClickAtRestore: 1234.93, 599.452  :19

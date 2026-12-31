@@ -1,0 +1,7 @@
+﻿
+#如何使用MomoAL1S预设键位_兼容PC端原始键位_不兼容模拟器
+
+Include: library/pc_extend_base.kei
+#使用MomoAL1S增强预设键位，只能对PC端使用，不支持模拟器
+
+#接下来放你自己的点位和宏

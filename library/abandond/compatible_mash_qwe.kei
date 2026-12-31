@@ -1,0 +1,48 @@
+﻿
+#MomoAL1S >= 0.4
+#连点将ex技能拖放到鼠标位置，同时支持PC端及模拟器
+#每秒40次，间隔25毫秒
+
+#注意，PC端长按任何按键0.5秒将强制取消ex选牌，可能导致卡ex
+#解决方案：用连按、间歇性长按替代一直长按
+
+#开启硬件模式，以使用MomoAL1S触发模拟器内置键位1 2 3
+Set: HardwareMode
+
+Q: Macro 
+	LoopStart
+	KeyClick:  1 	//按一次1，尝试PC端点放
+	KeyPress: 1 	//再按一次1，使模拟器能选中ex的牌
+	Sleep: 5 		//延迟5毫秒，不多也不少，让模拟器能够识别到选牌
+	LeftClick		//再点一次鼠标，降低PC端卡ex概率
+	Sleep: 12
+	LeftClick		//再点一次鼠标，降低模拟器卡ex概率
+	Sleep: 17
+	LoopUntilRelease
+EndMacro
+
+W: Macro
+	LoopStart
+	KeyClick:  2
+	KeyPress: 2
+	Sleep: 5
+	LeftClick	
+	Sleep: 12
+	LeftClick		//再点一次鼠标，降低模拟器卡ex概率
+	Sleep: 17
+	LoopUntilRelease
+EndMacro
+
+E: Macro
+	LoopStart
+	KeyClick:  3
+	KeyPress: 3
+	Sleep: 5
+	LeftClick
+	Sleep: 12
+	LeftClick		//再点一次鼠标，降低模拟器卡ex概率
+	Sleep: 17
+	LoopUntilRelease
+EndMacro
+
+警告：此预设在模拟器上表现不佳，卡EX现象严重，现已废弃

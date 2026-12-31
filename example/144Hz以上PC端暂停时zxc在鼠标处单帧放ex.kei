@@ -1,0 +1,21 @@
+//高刷限定，必须在不低于144Hz的屏幕下使用
+//144Hz下连续释放多个ex会乱序
+//165/170Hz下连续释放多个ex不会乱序
+Z: Macro
+        KeyPress: Esc
+        Sleep : 5
+        Include:library/mkei/pc_ex1_16ms.mkei
+        KeyPress: Esc
+EndMacro
+X: Macro
+        KeyPress: Esc
+        Sleep : 5	
+        Include:library/mkei/pc_ex2_16ms.mkei
+        KeyPress: Esc
+EndMacro
+C: Macro
+        KeyPress: Esc
+        Sleep : 5
+        Include:library/mkei/pc_ex3_16ms.mkei
+        KeyPress: Esc
+EndMacro

@@ -1,0 +1,6 @@
+﻿
+#宏内片段，用于PC端单发释放ex技能2
+KeyClick:  2 	//有一定概率点不出
+Sleep: 5
+LeftClick 		//一帧之内补一下
+Sleep: 11

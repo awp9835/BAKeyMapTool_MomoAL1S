@@ -1,0 +1,11 @@
+﻿
+#先将按键方案设置为不使用方案
+Include: library/mumu_unlimited_instead.kei		//引用预设
+
+#与PC端不同，模拟器长按按键不会取消选牌，所以既可以立即释放，又可以松开释放
+
+E: ClickAtRestore: 560.4, 866.77: 19		//小玉和礼亚的点位，立即释放，鼠标归位
+W: PressAtRestore: 473.73, 856.7: 19		//花子治疗全体的点位，松开释放，鼠标归位
+F: ClickAtRestore: 916, 954.7: 19		//右边的方尖碑，立即释放，鼠标归位
+D: PressAtRestore: 286.7, 662.7: 19		//左边的方尖碑，松开释放，鼠标归位
+Space: ClickAtRestore: 1230.7, 637.3: 19		//赛特本体，立即释放，鼠标归位

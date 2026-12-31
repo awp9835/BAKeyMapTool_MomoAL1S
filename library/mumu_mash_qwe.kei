@@ -1,0 +1,8 @@
+﻿
+#MomoAL1S >= 0.4
+#连点将ex技能拖放到鼠标位置，只支持模拟器
+#每秒26.3次，间隔38毫秒
+
+Q: LongPressMash: 38: -1: SwipeFrom: 1349, 933: 19
+W: LongPressMash: 38: -1: SwipeFrom: 1499, 933: 19
+E: LongPressMash: 38: -1: SwipeFrom: 1649, 933: 19

@@ -1,0 +1,16 @@
+﻿
+#MomoAL1S >= 0.4
+#Include导入列表
+
+Include: library/default_zoomsize_mode.kei
+Include: library/pc_mash_qwe.kei
+Include: library/mumu_mash_f1f2f3.kei
+Include: library/pause_min.kei
+Include: library/story.kei
+
+#为PC端增加一个暂停键，并避免模拟器卡暂停
+`: ClickAtRestore: 1846, 65: 19
+
+#放入该目录下的.kei文件
+#只要使用 Include: local_extend_base.kei 指令
+#就会自动导入以上列表中所有的.kei文件

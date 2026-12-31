@@ -1,0 +1,11 @@
+﻿
+
+Include: local_extend_base.kei 	//加载导入列表
+#注意，PC端长按任何按键0.5秒将强制取消ex选牌，所以只能立即释放，不能松开释放
+
+D: ClickAtRestore: 640, 824: 19	//拐若藻，立即释放，鼠标归位
+F: ClickAtRestore: 914.7, 797.3: 19	//拐水花，立即释放，鼠标归位
+Space: ClickAtRestore: 760, 785.3: 19	//枫，立即释放，鼠标归位
+
+R: ClickAtRestore: 794.7, 617.3: 19	//咲，立即释放，鼠标归位
+T: ClickAtRestore: 1190.7, 492: 19	//大手，立即释放，鼠标归位

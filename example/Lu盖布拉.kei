@@ -1,0 +1,11 @@
+﻿
+Include: local_extend_base.kei  //加载导入列表
+
+#注意，PC端长按任何按键0.5秒将强制取消ex选牌，所以只能立即释放，不能松开释放
+
+TAB: ClickAtRestore: 620, 850.7: 19 	//炉子
+R: ClickAtRestore: 968, 737.3: 19 	//跳点、轰炸冰柱
+4: ClickAtRestore: 1042.7, 818.7: 19 	//跳点
+F: ClickAtRestore: 1092, 698.7: 19 	//跳点、轰炸冰柱
+D: ClickAtRestore: 1041.3, 876: 19 	//跳点
+Space: ClickAtRestore: 1505.3, 512: 19 	//轰炸盖布拉

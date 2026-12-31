@@ -1,0 +1,23 @@
+﻿
+#MomoAL1S >= 0.4
+#PC端每秒62.5次连点（间隔16毫秒），将ex技能释放到鼠标指针位置，不兼容模拟器
+
+#注意，PC端长按任何按键0.5秒将强制取消ex选牌，可能导致卡ex
+#解决方案：用连按、间歇性长按替代一直长按
+
+Q: Macro 
+	Include: library/mkei/pc_mash_ex1_16ms.mkei
+EndMacro
+
+W: Macro 
+	Include: library/mkei/pc_mash_ex2_16ms.mkei
+EndMacro
+
+E: Macro 
+	Include: library/mkei/pc_mash_ex3_16ms.mkei
+EndMacro
+
+#以下旧版指令容易卡EX，已废弃，不如使用Macro
+//Q: LongPressMash: 10 : -1: KeyClick: 1
+//W: LongPressMash: 10 : -1: KeyClick: 2
+//E: LongPressMash: 10 : -1: KeyClick: 3

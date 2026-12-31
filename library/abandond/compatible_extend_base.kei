@@ -1,0 +1,12 @@
+﻿
+#MomoAL1S >= 0.4
+#保留模拟器和PC端的默认键位
+Include: library/default_zoomsize_mode.kei
+Include: compatible_mash_qwe.kei
+Include: library/pause_min.kei
+Include: library/story.kei
+
+#为PC端增加一个暂停键，并避免模拟器卡暂停
+`: ClickAtRestore: 1846, 65: 19
+
+警告：此预设在模拟器上表现不佳，卡EX现象严重，现已废弃

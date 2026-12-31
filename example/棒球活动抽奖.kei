@@ -1,0 +1,11 @@
+Set: ZoomSize: 1920, 1080
+Space: Macro
+	LoopStart
+	MoveTo: 1417, 870
+	Sleep: 19
+	LeftClick
+	Sleep: 10000
+	LeftClick
+	Sleep: 2000
+	LoopEnd
+EndMacro

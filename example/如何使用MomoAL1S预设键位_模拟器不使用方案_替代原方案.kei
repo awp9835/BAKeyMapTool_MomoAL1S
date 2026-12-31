@@ -1,0 +1,9 @@
+﻿
+#如何使用MomoAL1S预设键位_兼容PC端原始键位_不兼容模拟器
+
+Include: library/mumu_extend_instead.kei
+#使用MomoAL1S预设键位 mumu要设置为不使用方案
+
+Set: HardwareMode 	//开启硬件模式
+
+#接下来放你自己的点位和宏

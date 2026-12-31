@@ -1,0 +1,6 @@
+Include: local_extend_base.kei
+Space: ClickAtRestore: 1594.7, 422.7: 19
+R: ClickAtRestore: 1621.3, 271.2: 19
+F: ClickAtRestore: 1261.9, 308.5: 19
+G: MoveTo: 1354.7, 288.3
+4: MoveTo: 1352.5, 287.2

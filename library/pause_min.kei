@@ -1,0 +1,14 @@
+﻿
+#MomoAL1S >= 0.4
+#V键 - 已暂停时： 解除暂停->间隔0.036秒->暂停； 未暂停时： 直接暂停
+#B键 - 已暂停时： 解除暂停->间隔0.012秒->暂停； 未暂停时： 直接暂停
+V: Macro
+	KeyPress: Esc
+	Sleep: 36
+	KeyPress: Esc
+EndMacro
+B: Macro
+	KeyPress: Esc
+	Sleep: 12
+	KeyPress: Esc
+EndMacro

@@ -1,0 +1,14 @@
+Include: local_extend_base.kei
+ //1920, 1080
+//第一刀
+D: ClickAtRestore: 1420.3, 745.2  : 19
+F: ClickAtRestore:  842.5, 681.4 : 19
+G: ClickAtRestore: 1316.6, 662.4  : 19
+R: ClickAtRestore:  842.5, 681.4 : 19
+T: ClickAtRestore:  540.7, 684.4: 19
+
+//第二刀
+4: ClickAtRestore: 1265.3, 768.2  :19
+5: ClickAtRestore: 1420.3, 745.2 :19
+Tab: ClickAtRestore: 551.7, 723.2 :19
+Space: ClickAtRestore: 417.2, 776.2:19

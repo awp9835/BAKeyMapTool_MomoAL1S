@@ -1,0 +1,21 @@
+﻿
+#如何使用MomoAL1S预设键位_根据所在文件夹自动选择
+
+#第1步
+# 新建1个文件夹，在文件夹中新建一个local_extend_base.kei
+
+#第2步 
+#在该local_extend_base.kei中使用Include指令：
+#例如，要使用兼容mumu模拟器的预设文件，
+#就使用指令：Include: library/mumu_extend_base.kei
+#或者选择兼容PC端，改为Include: library/pc_extend_base.kei
+
+#第3步
+Include:  local_extend_base.ke
+#任何.kei文件，只要使用了Include: local_extend_base.kei指令，
+#就会自动导入该文件夹下的local_extend_base.kei，
+#后续变更预设，只需修改local_extend_base.kei，
+#或移动到其他有local_extend_base.kei的文件夹中，
+#再回到MomoAL1S主菜单重新加载一遍即可
+
+#接下来放你自己的点位和宏
