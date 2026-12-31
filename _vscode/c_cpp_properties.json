@@ -1,0 +1,16 @@
+{
+	"configurations": [
+		{
+			"name": "DEFAULT",
+			"includePath": [
+				"${workspaceFolder}/**"
+			],
+			"defines": [],
+			"compilerPath": "g++", // 指定编译器路径和名称（例如 g++)
+			"cStandard": "c99",
+			"cppStandard": "c++17", // 指定C++标准
+			"intelliSenseMode": "gcc-x64"
+		}
+	],
+	"version": 4
+}

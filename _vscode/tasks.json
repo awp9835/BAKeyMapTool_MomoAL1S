@@ -1,0 +1,113 @@
+{
+	"tasks": [
+		{
+			"type": "cppbuild",
+			"label": "C/C++: g++ build",
+			"command": "/usr/bin/g++",
+			"args": [
+				"-Wall",
+				"-fdiagnostics-color=always",
+				"-g", 
+				"${fileDirname}/*.cpp",
+				"-o",
+				"${fileDirname}/momoal1s.amd64",
+				"-lstdc++fs",
+				"-lX11",
+				"-lXtst"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"detail": "Linux X11英文版"
+		},
+		{
+			"type": "cppbuild",
+			"label": "C/C++: g++ build cn",
+			"command": "/usr/bin/g++",
+			"args": [
+				"-Wall",
+				"-D BUILD_CHINESE_VERSION",
+				"-fdiagnostics-color=always",
+				"-g", 
+				"${fileDirname}/*.cpp",
+				"-o",
+				"${fileDirname}/momoal1s_cn.amd64",
+				"-lstdc++fs",
+				"-lX11",
+				"-lXtst"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"detail": "Linux X11中文版"
+		},
+		{
+			"type": "cppbuild",
+			"label": "C/C++: g++ build",
+			"command": "g++",
+			"args": [
+				"-Wall",
+				"-fdiagnostics-color=always",
+				"-g", 
+				"${fileDirname}/*.cpp",
+				"-o",
+				"${fileDirname}/momoal1s_mingw.exe",
+				"-lstdc++fs",
+				"-lcomdlg32"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"detail": "Windows mingw-w64-ucrt英文版"
+		},
+		{
+			"type": "cppbuild",
+			"label": "C/C++: g++ build cn",
+			"command": "g++",
+			"args": [
+				"-Wall",
+				"-D BUILD_CHINESE_VERSION",
+				"-fdiagnostics-color=always",
+				"-g", 
+				"${fileDirname}/*.cpp",
+				"-o",
+				"${fileDirname}/momoal1s_mingw_cn.exe",
+				"-lstdc++fs",
+				"-lcomdlg32"
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"detail": "Windows mingw-w64-ucrt中文版"
+		}
+	],
+	"version": "2.0.0"
+}
