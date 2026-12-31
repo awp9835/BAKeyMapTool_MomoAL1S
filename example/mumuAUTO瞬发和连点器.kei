@@ -1,0 +1,47 @@
+Include: library/mumu_extend_base.kei
+
+R:Macro
+	KeyPress: Esc
+	Sleep:10
+	LeftClickAt: 1823.81, 1031.26
+	Sleep:10
+	KeyPress: Esc
+EndMacro
+T:Macro
+ 	LeftClickAt: 1136.35, 736.247
+	Sleep: 19
+	LoopStart: 100
+	KeyPress: Esc
+	Sleep: 19
+	LoopUntilRelease
+EndMacro
+D:Macro
+	KeyPress: Esc
+	Sleep:10
+	LeftClickAt: 1823.81, 1031.26
+	Sleep:40
+	LeftClickAt: 1823.81, 1031.26
+	Sleep:10
+	KeyPress: Esc
+EndMacro
+F:Macro
+	KeyPress: Esc
+	Sleep:10
+	LeftClickAt: 1823.81, 1031.26
+	Sleep:120
+	LeftClickAt: 1823.81, 1031.26
+	Sleep:10
+	KeyPress: Esc
+EndMacro
+Space:Macro
+	LoopStart 
+	LeftClick
+	Sleep: 19
+	LoopUntilRelease
+EndMacro
+G:Macro
+	LoopStart
+	LeftClickAt: 1136.35, 736.247
+	Sleep: 19
+	LoopUntilRelease
+EndMacro
